@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolHub — мій шкільний простір</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dodatok">
+
+    <!--Бокове меню-->
+    <aside class="bokova-panel">
+      <a class="lohotyp" href="#" id="lohotypDodomu">SchoolHub</a>
+
+      <nav class="menyu">
+        <button class="knopka-menyu aktyvna" type="button" data-storinka="holovna">Головна</button>
+        <button class="knopka-menyu" type="button" data-storinka="rozklad">Розклад</button>
+        <button class="knopka-menyu" type="button" data-storinka="zavdannia">Домашні завдання</button>
+        <button class="knopka-menyu" type="button" data-storinka="kalendar">Календар</button>
+        <button class="knopka-menyu" type="button" data-storinka="notatky">Нотатки</button>
+      </nav>
+
+    </aside>
+
+    <main class="holovne">
+
+      <!--Головна-->
+      <section class="storinka aktyvna" id="storinka-holovna">
+        <div class="vitannia">
+          <div>
+            <p class="data-sohodni" id="dataSohodni"></p>
+            <h1 id="vitannia">Привіт!</h1>
+            <p class="vitannia-tekst">Радий бачити тебе у SchoolHub.</p>
+          </div>
+                  </div>
+
+        <div class="lichylnyky">
+          <article class="lichylnyk">
+            <strong id="kilkistUrokiv">0</strong>
+            <span>Уроків у розкладі</span>
+          </article>
+          <article class="lichylnyk">
+            <strong id="kilkistZavdan">0</strong>
+            <span>Активних завдань</span>
+          </article>
+          <article class="lichylnyk">
+            <strong id="kilkistPodij">0</strong>
+            <span>Подій у календарі</span>
+          </article>
+        </div>
+
+        <div class="dvi-kolonky">
+          <article class="kartka">
+            <h2>Прогрес по домашці </h2>
+            <div class="smuzhka"><div class="smuzhka-zapovnennia" id="smuzhkaZapovnennia"></div></div>
+            <p class="tekst-syvyi" id="tekstProgresu"></p>
+          </article>
+          <article class="kartka">
+            <h2>Найближча контрольна: </h2>
+            <p id="blyzhchaKontrolna" class="blyzhcha-kontrolna"></p>
+          </article>
+        </div>
+
+        <div class="dvi-kolonky dvi-kolonky-nerivni">
+          <article class="kartka">
+            <div class="zahalovok-kartky">
+              <h2>Розклад на сьогодні</h2>
+              <button class="knopka-posylannia" type="button" data-perejty="rozklad">Увесь розклад →</button>
+            </div>
+            <div id="rozkladSohodni" class="spysok-urokiv"></div>
+          </article>
+          <article class="kartka">
+            <div class="zahalovok-kartky">
+              <h2>Мої завдання</h2>
+              <button class="knopka-posylannia" type="button" data-perejty="zavdannia">Усі завдання →</button>
+            </div>
+            <ul id="zavdanniaNaHolovnij" class="spysok"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!--Розклад-->
+      <section class="storinka" id="storinka-rozklad">
+        <header class="zahalovok-storinky">
+          <h1>Мій розклад </h1>
+          <p class="tekst-syvyi">Створи власний розклад уроків.</p>
+        </header>
+
+        <article class="kartka">
+          <div class="vkladky-dniv" id="vkladkyDniv"></div>
+          <h2 id="nazvaObranogoDnia">Понеділок</h2>
+          <div id="spysokUrokiv" class="spysok-urokiv"></div>
+        </article>
+
+        <article class="kartka">
+          <h2 id="zahalovokFormyUroku">Додати урок</h2>
+          <p class="tekst-syvyi pidkazka" id="pidkazkaDnia"></p>
+          <form id="formaUroku" class="forma">
+            <label class="na-vsiu-shyrynu">Назва уроку
+              <input id="nazvaUroku" type="text" maxlength="80" required placeholder="Наприклад, Математика">
+            </label>
+            <label>Початок
+              <input id="pochatokUroku" type="time" value="08:30" required>
+            </label>
+            <label>Завершення
+              <input id="kinetsUroku" type="time" value="09:15" required>
+            </label>
+            <label class="na-vsiu-shyrynu">Кабінет / примітка
+              <input id="kabinetUroku" type="text" maxlength="60" placeholder="Наприклад, 204">
+            </label>
+            <div class="knopky-formy na-vsiu-shyrynu">
+              <button class="knopka-holovna" id="knopkaZberehtyUrok" type="submit">Додати до розкладу</button>
+              <button class="knopka-druha prykhovano" id="knopkaSkasuvatyUrok" type="button">Скасувати редагування</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!--Домашні завдання-->
+      <section class="storinka" id="storinka-zavdannia">
+        <header class="zahalovok-storinky">
+          <h1>Домашні завдання </h1>
+          <p class="tekst-syvyi">Додавай завдання та відмічай виконані.</p>
+        </header>
+
+        <article class="kartka">
+          <h2 id="zahalovokFormyZavdannia">Нове завдання</h2>
+          <form id="formaZavdannia" class="forma">
+            <label class="na-vsiu-shyrynu">Що потрібно зробити?
+              <input id="nazvaZavdannia" type="text" maxlength="160" required placeholder="Наприклад, вправи з англійської">
+            </label>
+            <label>Термін виконання
+              <input id="terminZavdannia" type="date">
+            </label>
+            <div class="knopky-formy">
+              <button class="knopka-holovna" id="knopkaZberehtyZavdannia" type="submit">Додати завдання</button>
+              <button class="knopka-druha prykhovano" id="knopkaSkasuvatyZavdannia" type="button">Скасувати</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="kartka">
+          <h2>Усі завдання</h2>
+          <ul id="spysokZavdan" class="spysok"></ul>
+        </article>
+      </section>
+
+      <!--Календар-->
+      <section class="storinka" id="storinka-kalendar">
+        <header class="zahalovok-storinky">
+          <h1>Календар </h1>
+          <p class="tekst-syvyi">Плануй контрольні, події та дедлайни.</p>
+        </header>
+
+        <article class="kartka">
+          <div class="kalendar-verkh">
+            <button class="knopka-strilka" id="poperednijMisiats" type="button" aria-label="Попередній місяць">‹</button>
+            <h2 id="nazvaMisiatsia"></h2>
+            <button class="knopka-strilka" id="nastupnijMisiats" type="button" aria-label="Наступний місяць">›</button>
+          </div>
+          <div class="dni-tyzhnia"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+          <div id="sitkaKalendaria" class="sitka-kalendaria"></div>
+          <p class="lehenda">Клітинка з контуром — є подія, контрольна або дедлайн</p>
+          </p>
+        </article>
+
+        <article class="kartka">
+          <h2 id="zahalovokObranoiDaty">Події на дату</h2>
+          <div id="podiiObranoiDaty"></div>
+        </article>
+
+        <article class="kartka">
+          <h2 id="zahalovokFormyPodii">Додати подію</h2>
+          <form id="formaPodii" class="forma">
+            <label class="na-vsiu-shyrynu">Назва події
+              <input id="nazvaPodii" type="text" maxlength="100" required placeholder="Наприклад, Контрольна з фізики">
+            </label>
+            <label>Дата
+              <input id="dataPodii" type="date" required>
+            </label>
+            <label>Тип
+              <select id="typPodii">
+                <option value="podiia">Звичайна подія</option>
+                <option value="kontrolna">Контрольна / тест</option>
+              </select>
+            </label>
+            <div class="knopky-formy na-vsiu-shyrynu">
+              <button class="knopka-holovna" id="knopkaZberehtyPodiiu" type="submit">Додати подію</button>
+              <button class="knopka-druha prykhovano" id="knopkaSkasuvatyPodiiu" type="button">Скасувати редагування</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!--Нотатки-->
+      <section class="storinka" id="storinka-notatky">
+        <header class="zahalovok-storinky">
+          <h1>Мої нотатки </h1>
+          <p class="tekst-syvyi">Записуй важливі думки та нагадування.</p>
+        </header>
+
+        <article class="kartka">
+          <label class="pidpys-notatok" for="poleNotatok">Особисті записи</label>
+          <textarea id="poleNotatok" class="pole-notatok" placeholder="Почни писати тут..."></textarea>
+          <p id="statusNotatok" class="tekst-syvyi maly">Нотатки зберігаються автоматично.</p>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
